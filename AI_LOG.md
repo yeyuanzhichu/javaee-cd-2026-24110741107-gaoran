@@ -1,0 +1,43 @@
+# AI_LOG
+
+> 本文件记录本次课程设计中 AI 工具的实际使用情况，包括使用的提示词、AI 输出、人工修改和验证结果。
+> 记录日期：2026-12-01（JavaEE8 迁移与部署）、2026-12-28（课程设计仓库整理与文档补充）。
+
+## 1. 使用的 AI 工具
+
+- **工具**：DeepSeek 编程助手（在 DeepSeek Harness / IDE 环境中使用）
+- **使用范围**：代码迁移、SQL 兼容性、部署文档、仓库文档整理、错误排查
+- **基本流程**：AI 生成 → 人工逐行审查 → 本地编译 → 虚拟机部署 → HTTP/数据库验证 → 记录问题
+
+## 2. 对话与使用记录
+
+| 日期 | 任务 | 提示词/输入（摘要） | AI 输出（摘要） | 人工审查与修改 | 验证结果 |
+|---|---|---|---|---|---|
+| 2026-12-01 | 技术栈迁移 | “把现有 Jakarta EE 10 + H2 项目迁移到 JavaEE8（`javax.*`）+ Tomcat9 + JDK11 + MySQL8” | 给出 `javax.servlet-api` 4.0.1、`jstl` 1.2、MySQL 驱动依赖；把 Java 中 `jakarta.servlet` 替换为 `javax.servlet`；JSP taglib 改为 `http://java.sun.com/jsp/jstl/...`；H2 改 MySQL；`schema.sql` 改 `AUTO_INCREMENT`/`utf8mb4` | 逐文件核对 import；保留 `provided` 范围；修正 MySQL 不支持的 `NULLS LAST`；处理 MySQL `auth_socket` 认证 | `mvn clean package` 成功；WAR 部署到 Tomcat9；访问返回 200；MySQL 建表 5 张、30 学生、117 条成绩 |
+| 2026-12-01 | 依赖范围检查 | “检查 `javax.servlet-api`、`jsp-api` 是否应 provided” | 建议 Tomcat 提供 API，依赖设 `provided` | 确认 Tomcat9 提供 Servlet/JSP API，避免 WAR 重复打包 | WAR 可在 Tomcat9 正常部署 |
+| 2026-12-01 | MySQL 排序兼容 | “MySQL 不支持 `NULLS LAST`，怎么改？” | 建议 `ORDER BY average_score IS NULL, average_score DESC` | 检查 `StudentDao` 的 SQL，按 MySQL 语义修改 | 列表页正常，空成绩排在最后 |
+| 2026-12-01 | MySQL 认证 | “MySQL root 报 1698 `auth_socket`” | 建议 `ALTER USER ... IDENTIFIED WITH caching_sha2_password` | 在虚拟机实际执行并验证登录 | `mysql -h127.0.0.1 -uroot -p...` 成功 |
+| 2026-12-01 | 健康检查 | “加一个 `/hello` Servlet，方便验证部署” | 生成 `HelloServlet`：`@WebServlet("/hello")`、UTF-8、`name` 参数、生命周期日志 | 加入 `init/doGet/destroy` 日志；把 `/hello` 加入 `AuthFilter` 放行路径 | `/hello` 返回 200；日志出现 `HelloServlet init/service` |
+| 2026-12-01 | 部署文档 | “给项目写一份 DEPLOY.md，别人能照着重跑” | 生成含 JDK11、Maven、Tomcat9、MySQL8、建库、构建、部署、常见故障的部署说明 | 核对虚拟机实际路径 `/opt/tomcat9`、端口 8080、数据库名 `student_score`，按实际修订 | 按文档可在 Ubuntu 虚拟机复现；curl 返回 200 |
+| 2026-12-01 | 旧文案清理 | “检查代码里还有没有 Jakarta/H2/Tomcat10 这种旧文案” | 找出 `login.jsp` 页脚、`README`、`代码导读`、`PROGRESS`、`run.bat/stop.bat` 中的旧栈描述 | 修改页脚为 JavaEE8/Servlet/MySQL8；README 改为 javax/Tomcat9/MySQL8；脚本改 Tomcat9；保留“不能使用 Tomcat10”的警告 | 页面无 Jakarta/H2；重新部署后 200 |
+| 2026-12-28 | 需求文档 | “按课程设计要求生成需求文档” | 生成角色、功能需求表、业务规则、非功能需求、技术基线、验收标准 | 核对项目实际功能与数据库约束，删除不存在的功能描述 | 与代码/数据库一致 |
+| 2026-12-28 | 架构与数据库文档 | “生成架构与数据库文档，包含 ER 图” | 生成分层架构、请求流程、类职责、5 张表 ER 图、索引/外键、初始化与部署说明 | 对照 `schema.sql` 和代码包结构逐项核对 | 表结构、外键、页面功能一致 |
+| 2026-12-28 | 仓库整理 | “课程设计要按 javaee-cd-年份-学号-姓名拼音 建仓库，仓库要有 README、数据库脚本、AI_LOG、需求文档、架构与数据库文档” | 建议仓库结构、文档命名和提交方式 | 建立新仓库；复制代码；补充文档和 `sql/` 脚本；只提交项目需要的文件 | 新仓库文件齐全，可作为课程设计提交仓库 |
+
+## 3. AI 建议与课程基线的冲突
+
+| AI 建议 | 冲突点 | 处理 | 验证 |
+|---|---|---|---|
+| 继续使用 Jakarta EE 10 / Tomcat 10 | 课程明确要求 JavaEE8（`javax.*`）+ Tomcat9，禁止 `jakarta.*` 与 Tomcat10+ | 拒绝该建议，整体迁移到 `javax.servlet` + Tomcat9 | Tomcat9 部署成功，无 `ClassNotFoundException` |
+| 使用 `ORDER BY ... NULLS LAST` | MySQL 不支持该语法 | 改为 MySQL 兼容写法 | 查询正常，空值排最后 |
+| 页面文案继续使用 Jakarta/H2 | 与实际技术栈不一致，也会误导检查 | 清理旧文案，改为 JavaEE8/Servlet/MySQL8 | 页面、README、脚本一致 |
+
+## 4. 未使用 AI 直接生成/伪造的内容
+
+- 部署验证截图、课程设计报告截图、搭档部署截图均来自真实运行环境；AI 只用于整理文字和代码，不伪造 IP、时间、日志或他人部署结果。
+- 搭档项目的兼容性问题（Jakarta EE 10 + Tomcat10）来自实际克隆与部署记录；仅记录事实和部分成功的结论，不修改搭档代码冒充成功。
+- 数据统计结果（30 学生、117 条成绩、5 张表、HTTP 200）来自实际命令输出，不凭 AI 推测填写。
+
+## 5. 结论
+
+AI 在批量迁移、依赖/配置调整、模板化文档和常见错误排查上效率较高；在版本兼容、部署环境、数据库方言等问题上需要人工核对。最有效的流程是“AI 给方案 → 人工改代码 → 编译 → 部署 → 访问/数据库验证 → 记录”，未经验证的 AI 输出不直接作为最终结果。
