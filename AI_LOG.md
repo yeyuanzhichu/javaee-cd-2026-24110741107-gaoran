@@ -41,3 +41,21 @@
 ## 5. 结论
 
 AI 在批量迁移、依赖/配置调整、模板化文档和常见错误排查上效率较高；在版本兼容、部署环境、数据库方言等问题上需要人工核对。最有效的流程是“AI 给方案 → 人工改代码 → 编译 → 部署 → 访问/数据库验证 → 记录”，未经验证的 AI 输出不直接作为最终结果。
+
+
+## 6. 设计阶段 AI 辅助讨论（补充）
+
+| 主题 | 讨论要点 | 采用结论 |
+|---|---|---|
+| 分层架构 | 讨论 JSP 与 JDBC 的耦合、Servlet 臃肿问题 | JSP 只展示；Servlet 做请求调度；Service 做校验/事务；DAO 做 SQL；Database 统一连接 |
+| 账号表拆分 | 教师与学生的账号是否放在同一张表 | `users` 只保存教师/管理员；`students` 保存学生档案和密码；`AuthService` 先查 users 再查 students |
+| 角色约束 | `users.role` 是否需要 `STUDENT` | 不需要；学生角色由 `students` 表登录结果决定，避免两张表职责混淆 |
+| 数据库脚本 | 是保留资源目录脚本还是单独复制到 `sql/` | 两处保留：应用启动执行 `src/main/resources/db/schema.sql`；仓库另放 `sql/init.sql`/`sql/schema.sql` 便于检查和手工执行 |
+| 提交规范 | 初始提交信息过于笼统 | 后续提交使用 `docs:`、`fix:`、`chore:` 前缀，说明改动范围 |
+
+## 7. 2026-12-29 第 1 版评语整改记录
+
+- 对评语中“需求文档/架构文档/sql 被截断”的条目逐行核对：仓库文件实际包含完整 5 张表（users、classes、students、courses、scores）和全部类职责；为避免检查工具读取截断，补充了表结束标记、F01-F09 映射和仓库文件核对表。
+- 明确学生登录设计：`users` 只存教师/管理员，学生账号在 `students` 表；`AuthService` 先查 `users` 再查 `students`，学生角色为 `STUDENT`，因此 `users.role` 不需要 `STUDENT`。
+- 补充 README 的 DEPLOY.md 链接、web.xml 索引、SQL 说明与 PROGRESS 时间线。
+- 本次整改的代码改动由人工逐项核对后提交，提交信息使用 `docs:` / `fix:` 前缀。

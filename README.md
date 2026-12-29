@@ -45,9 +45,11 @@
    - `Deployment` 添加 `student-score-manager:war exploded`，`Application context` 填 `/student-score-manager`
    - `Before launch` 保留 `Build artifact`
 4. 启动 MySQL，确保 `student_score` 可访问（见下文配置）。
-5. 点击运行，浏览器访问：`http://localhost:8080/student-score-manager/`
+5. 点击运行，浏览器访问：[http://localhost:8080/student-score-manager/](http://localhost:8080/student-score-manager/)
 
 > 如果 IDEA 提示 JDK 不是 11，请在 `File → Project Structure → Project` 中把 SDK 改为 JDK 11。
+>
+> 详细部署步骤（环境安装、MySQL 初始化、Tomcat9 安装、故障排查）见 [DEPLOY.md](DEPLOY.md)。
 
 ## 手动打包与部署
 
@@ -119,6 +121,19 @@ src/main/webapp
 - `需求文档.md`：角色、功能需求、业务规则、非功能需求与验收标准
 - `架构与数据库文档.md`：分层架构、请求流程、类职责、ER 图与表结构说明
 - `AI_LOG.md`：AI 使用记录、冲突处理与验证方式
+- `sql/init.sql`：创建 `student_score` 数据库并建表（完整 5 张表）
 - `sql/schema.sql`：建表脚本（与 `src/main/resources/db/schema.sql` 一致）
-- `sql/init.sql`：创建 `student_score` 数据库并建表
+- `sql/README.md`：数据库脚本说明、学生登录说明与执行方式
 - `DEPLOY.md`：从零部署步骤（JDK11 + Tomcat9 + MySQL8）
+- `src/main/webapp/WEB-INF/web.xml`：Servlet 4.0 部署描述符
+
+## 仓库文件核对
+
+| 课程要求 | 仓库路径 |
+|---|---|
+| README | `README.md` |
+| 数据库脚本 | `sql/init.sql`、`sql/schema.sql` |
+| AI_LOG | `AI_LOG.md` |
+| 需求文档 | `需求文档.md` |
+| 架构与数据库文档 | `架构与数据库文档.md` |
+| Web 配置 | `src/main/webapp/WEB-INF/web.xml` |
