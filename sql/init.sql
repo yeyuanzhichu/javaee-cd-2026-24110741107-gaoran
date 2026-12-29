@@ -1,5 +1,8 @@
 -- 班级学生成绩管理系统 - MySQL 8 数据库初始化脚本
 -- 先创建数据库，再执行建表语句
+-- 本脚本包含 5 张表：users、classes、students、courses、scores，建表语句完整到 scores 表结束。
+-- users 表只保存教师/管理员；学生账号在 students 表（student_no + password_hash），
+-- 学生登录由 AuthService 先查 users、再查 students，因此 users.role 不包含 STUDENT。
 
 CREATE DATABASE IF NOT EXISTS student_score
   DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
@@ -77,3 +80,5 @@ CREATE TABLE IF NOT EXISTS scores (
     CONSTRAINT fk_scores_user FOREIGN KEY (entered_by) REFERENCES users (id) ON DELETE SET NULL,
     CONSTRAINT ck_scores_value CHECK (score >= 0 AND score <= 100)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- 建表脚本结束：users、classes、students、courses、scores 5 张表均已包含。
