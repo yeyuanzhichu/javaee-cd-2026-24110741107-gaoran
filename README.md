@@ -128,6 +128,7 @@ src/main/webapp
 - `sql/README.md`：数据库脚本说明、学生登录说明与执行方式
 - `DEPLOY.md`：从零部署步骤（JDK11 + Tomcat9 + MySQL8）
 - `src/main/webapp/WEB-INF/web.xml`：Servlet 4.0 部署描述符
+- `答辩/`：答辩 PPT、PDF、演讲手稿、答辩速查卡
 
 ## 仓库文件核对
 
