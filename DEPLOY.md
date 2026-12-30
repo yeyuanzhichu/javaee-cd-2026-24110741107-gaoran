@@ -133,9 +133,17 @@ ls -lh target/student-score-manager.war
 
 ### 6.1 下载 Tomcat9
 
+Tomcat 9 官方下载页：<https://tomcat.apache.org/download-90.cgi>（选择 9.0.x 的 tar.gz）。
+
 ```bash
 cd /tmp
 wget https://archive.apache.org/dist/tomcat/tomcat-9/v9.0.124/bin/apache-tomcat-9.0.124.tar.gz
+```
+
+下载后可校验压缩包：
+
+```bash
+tar -tzf apache-tomcat-9.0.124.tar.gz | head
 ```
 
 ### 6.2 解压到 /opt
@@ -146,10 +154,27 @@ sudo mv /opt/apache-tomcat-9.0.124 /opt/tomcat9
 sudo chown -R $USER:$USER /opt/tomcat9
 ```
 
-### 6.3 指定 JDK11（重要）
+### 6.3 检查 JDK11 并指定 JAVA_HOME（重要）
+
+先检查当前 JVM 和 Maven 是否都使用 JDK 11：
+
+```bash
+echo $JAVA_HOME
+java -version
+mvn -version
+```
+
+`java -version` 和 `mvn -version` 都应显示 `11.x`。然后写入 Tomcat 的 `setenv.sh`：
 
 ```bash
 echo 'export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64' | sudo tee /opt/tomcat9/bin/setenv.sh
+```
+
+启动后可用以下命令确认 Tomcat 实际使用的 JDK：
+
+```bash
+readlink /proc/$(pgrep -f 'org.apache.catalina.startup.Bootstrap' | head -1)/exe
+# 应输出 /usr/lib/jvm/java-11-openjdk-amd64/bin/java
 ```
 
 ### 6.4 部署 WAR
@@ -328,7 +353,7 @@ student-score-manager/
 ├── src/main/java/com/example/score/
 │   ├── config/          # Database、DatabaseInitializer、AppContextListener
 │   ├── dao/             # ClassDao、StudentDao、CourseDao、ScoreDao、UserDao
-│   ├── service/         # AuthService、GradeService
+│   ├── service/         # AuthService、ScoreService
 │   ├── model/           # 实体与视图模型
 │   ├── util/            # PasswordUtil、WebUtil、Flash
 │   └── web/             # Servlet 控制器与过滤器

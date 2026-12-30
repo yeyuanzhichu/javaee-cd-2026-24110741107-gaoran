@@ -42,3 +42,20 @@
 | commit 信息不规范 | 后续使用 `docs:`、`fix:`、`chore:` 前缀的提交信息 |
 | PROGRESS 为空 | 补充开发时间线和本次整改记录 |
 | AI_LOG 可补充设计讨论 | 补充分层架构、账号表拆分等设计讨论记录 |
+
+
+## 第 2 版评语整改记录（2026-12-30）
+
+- 将 `GradeService` 重命名为 `ScoreService`，所有 Servlet/文档引用同步更新；`ScoreDao` 增加 `getStudentScores()` 语义化别名。
+- `sql/init.sql` 补充 3 个班级、30 名学生、5 门课程、117 条成绩的演示数据；新增 `sql/seed.sql` 便于单独查看/执行；`sql/README.md` 说明初始化规则。
+- 架构文档补充“核心方法与 DAO 对应关系”和“Servlet 处理流程（含 JSP 渲染与响应）”。
+- DEPLOY.md 补充 Tomcat 9 官方下载页、压缩包校验、JAVA_HOME/java/mvn 版本检查、Tomcat 实际 JDK 检查。
+- 核对仓库：`AuthFilter.java`、`HelloServlet.java`、`web.xml`、`views/` 下 13 个 JSP 均存在；README 增加“关键代码文件核对”表，避免检查工具误读。
+- 构建验证：`mvn clean package -DskipTests` 成功。
+
+## 2026-12-30 技术记录
+
+- 完成 ScoreService 与 ScoreDao 的成绩查询/统计方法梳理；
+- 完成演示数据 SQL 与 Java 初始化逻辑的核对（3 班级、30 学生、5 课程、117 成绩）；
+- 完成登录认证（AuthService）与权限过滤器（AuthFilter）的代码核对；
+- 下一步：部署最新 WAR 到 Tomcat9，验证登录 → 权限 → 成绩录入 → 学生查询完整闭环。

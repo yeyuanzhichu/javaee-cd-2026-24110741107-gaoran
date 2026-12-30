@@ -59,3 +59,12 @@ AI 在批量迁移、依赖/配置调整、模板化文档和常见错误排查�
 - 明确学生登录设计：`users` 只存教师/管理员，学生账号在 `students` 表；`AuthService` 先查 `users` 再查 `students`，学生角色为 `STUDENT`，因此 `users.role` 不需要 `STUDENT`。
 - 补充 README 的 DEPLOY.md 链接、web.xml 索引、SQL 说明与 PROGRESS 时间线。
 - 本次整改的代码改动由人工逐项核对后提交，提交信息使用 `docs:` / `fix:` 前缀。
+
+
+## 8. 2026-12-30 第 2 版评语整改
+
+- **ScoreService**：将原 `GradeService` 重命名为 `ScoreService`，保留全部成绩保存、统计、学生/课程校验逻辑；在 `ScoreDao` 增加 `getStudentScores()` 别名，文档中补充“核心方法与 DAO 对应关系”。
+- **初始化数据**：依据 `DatabaseInitializer` 的相同规则生成 `sql/seed.sql`，并追加到 `sql/init.sql`，包含 3 个班级、30 名学生、5 门课程、117 条成绩，教师/学生默认密码 `123456`（BCrypt 哈希）。
+- **文档核对**：评语提到的 `AuthFilter.java`、`HelloServlet.java`、`web.xml`、JSP 页面经仓库实际检查均存在（views 下 13 个 JSP）；在 README 增加“关键代码文件核对”表，便于检查工具定位。
+- **部署文档**：补充 Tomcat 9 官方下载页、JDK/JAVA_HOME 检查命令和 Tomcat 实际 JDK 验证命令。
+- **验证**：Maven 构建成功；后续需重新部署 WAR 并验证登录、权限隔离、成绩录入、学生查询闭环。
