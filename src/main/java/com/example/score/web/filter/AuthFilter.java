@@ -8,7 +8,6 @@ import javax.servlet.FilterChain;
 import javax.servlet.ServletException;
 import javax.servlet.ServletRequest;
 import javax.servlet.ServletResponse;
-import javax.servlet.annotation.WebFilter;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
@@ -26,7 +25,6 @@ import java.util.Set;
  *   <li>学生访问 /teacher/* → 拦回学生端；教师访问 /student/* → 拦回教师端。</li>
  * </ul>
  */
-@WebFilter(filterName = "authFilter", urlPatterns = "/*")
 public class AuthFilter implements Filter {
     /** 不需要登录就能访问的路径 */
     private static final Set<String> PUBLIC_PATHS = Set.of("/login", "/logout", "/favicon.ico", "/hello");

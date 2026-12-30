@@ -105,8 +105,10 @@ button { font-family: inherit; }
 .sidebar-user .avatar { width: 36px; height: 36px; font-size: 14px; }
 .sidebar-user-name { color: #e2e8f0; font-size: 13px; font-weight: 600; }
 .sidebar-user-role { color: #7c8aa0; font-size: 11px; }
+.logout-form { margin: 0; }
 .btn-logout {
   display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; border: 0; cursor: pointer; font-family: inherit;
   margin-top: 12px; padding: 9px; border-radius: 10px;
   background: rgba(255, 255, 255, .06); color: #cbd5e1; font-size: 13px;
   transition: background .18s;

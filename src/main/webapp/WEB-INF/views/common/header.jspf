@@ -82,9 +82,11 @@
           <div class="sidebar-user-role">${user.teacher ? '教师' : '学生'}</div>
         </div>
       </div>
-      <a class="btn-logout" href="${ctx}/logout">
-        <svg class="icon" style="width:16px;height:16px"><use href="#icon-logout"/></svg>退出登录
-      </a>
+      <form method="post" action="${ctx}/logout" class="logout-form">
+        <button type="submit" class="btn-logout">
+          <svg class="icon" style="width:16px;height:16px"><use href="#icon-logout"/></svg>退出登录
+        </button>
+      </form>
     </div>
   </aside>
 
