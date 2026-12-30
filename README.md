@@ -120,6 +120,7 @@ src/main/webapp
 
 - `需求文档.md`：角色、功能需求、业务规则、非功能需求与验收标准
 - `架构与数据库文档.md`：分层架构、请求流程、类职责、ER 图与表结构说明
+- `接口清单.md`：GET/POST 接口、登录/角色要求、退出登录与安全设计说明
 - `AI_LOG.md`：AI 使用记录、冲突处理与验证方式
 - `sql/init.sql`：创建 `student_score` 数据库、建表并插入演示数据（3 班级/30 学生/5 课程/117 成绩）
 - `sql/schema.sql`：建表脚本（与 `src/main/resources/db/schema.sql` 一致）
@@ -137,6 +138,7 @@ src/main/webapp
 | AI_LOG | `AI_LOG.md` |
 | 需求文档 | `需求文档.md` |
 | 架构与数据库文档 | `架构与数据库文档.md` |
+| 接口清单 | `接口清单.md` |
 | Web 配置 | `src/main/webapp/WEB-INF/web.xml` |
 
 ## 关键代码文件核对
@@ -146,6 +148,7 @@ src/main/webapp
 | `src/main/java/com/example/score/service/ScoreService.java` | 成绩与统计核心业务（原 GradeService 重命名） |
 | `src/main/java/com/example/score/dao/ScoreDao.java` | 成绩 DAO，含 `getStudentScores()` / `findStudentScores()` |
 | `src/main/java/com/example/score/web/filter/AuthFilter.java` | 登录与角色权限过滤器 |
+| `src/main/java/com/example/score/web/LogoutServlet.java` | POST 退出登录，GET 返回 405 |
 | `src/main/java/com/example/score/web/HelloServlet.java` | `/hello` 健康检查 |
 | `src/main/webapp/WEB-INF/views/login.jsp` | 登录页 |
 | `src/main/webapp/WEB-INF/views/teacher/dashboard.jsp` | 教师工作台 |

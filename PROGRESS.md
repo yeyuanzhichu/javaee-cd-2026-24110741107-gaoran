@@ -59,3 +59,10 @@
 - 完成演示数据 SQL 与 Java 初始化逻辑的核对（3 班级、30 学生、5 课程、117 成绩）；
 - 完成登录认证（AuthService）与权限过滤器（AuthFilter）的代码核对；
 - 下一步：部署最新 WAR 到 Tomcat9，验证登录 → 权限 → 成绩录入 → 学生查询完整闭环。
+
+
+## 2026-12-30 答辩问题相关加固
+
+- 将 `/logout` 改为只接受 POST：`LogoutServlet` 的 GET 返回 405 并带 `Allow: POST`；页面退出按钮由 `<a>` 改为 POST 表单。
+- 在 `web.xml` 中显式声明并固定过滤器顺序：`EncodingFilter`（编码）→ `AuthFilter`（认证/角色），移除两个过滤器上的 `@WebFilter`，避免注解顺序不确定。
+- 新增 `接口清单.md`，明确 GET/POST 设计原则、登录/退出/删除的安全性、未登录访问 `/logout` 的行为。

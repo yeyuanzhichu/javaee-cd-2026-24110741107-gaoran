@@ -68,3 +68,17 @@ AI 在批量迁移、依赖/配置调整、模板化文档和常见错误排查�
 - **文档核对**：评语提到的 `AuthFilter.java`、`HelloServlet.java`、`web.xml`、JSP 页面经仓库实际检查均存在（views 下 13 个 JSP）；在 README 增加“关键代码文件核对”表，便于检查工具定位。
 - **部署文档**：补充 Tomcat 9 官方下载页、JDK/JAVA_HOME 检查命令和 Tomcat 实际 JDK 验证命令。
 - **验证**：Maven 构建成功；后续需重新部署 WAR 并验证登录、权限隔离、成绩录入、学生查询闭环。
+
+
+## 9. 2026-12-30 退出登录与过滤器顺序调整（答辩准备）
+
+- 讨论 `/logout` 的 GET/POST：退出会改变 Session 状态，不应使用 GET；避免浏览器预取、`<img src="/logout">`、聊天工具抓链接等误触发。
+- 代码调整：`LogoutServlet` 仅保留 POST 逻辑，GET 返回 405 + `Allow: POST`；页脚退出链接改为 POST 表单；`/logout` 仍在 `PUBLIC_PATHS` 中，保证未登录调用也能统一重定向。
+- 过滤顺序：原先两个 `@WebFilter` 都映射 `/*`，Servlet 规范不保证注解顺序；改为在 `web.xml` 中显式声明 `EncodingFilter` → `AuthFilter`，避免编码与认证顺序不确定。
+- 新增 `接口清单.md` 记录接口方法、角色要求、未登录访问 `/logout` 的行为与 GET/POST 安全原则。
+
+## 10. 2026-12-30 第 2 版评语后的补充核对
+
+- 评语称 `AuthFilter.java`、`HelloServlet.java`、`web.xml`、JSP 页面缺失；实际仓库中均存在（`views` 下共 13 个 JSP）。已在 README 的“关键代码文件核对”表中列出具体路径，便于检查工具定位。
+- 评语称 `GradeService` 未实现：已将原 `GradeService` 重命名为 `ScoreService`，`ScoreDao` 增加 `getStudentScores()` 别名；构建通过。
+- 评语称 `sql/init.sql` 缺少演示数据：已补充 3 班级/30 学生/5 课程/117 成绩，并新增 `sql/seed.sql` 与 `sql/README.md`。
