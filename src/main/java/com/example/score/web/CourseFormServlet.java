@@ -1,7 +1,7 @@
 package com.example.score.web;
 
 import com.example.score.model.Course;
-import com.example.score.service.GradeService;
+import com.example.score.service.ScoreService;
 import com.example.score.service.ValidationException;
 import com.example.score.util.Flash;
 import com.example.score.util.WebUtil;
@@ -15,7 +15,7 @@ import java.io.IOException;
 
 @WebServlet("/teacher/course")
 public class CourseFormServlet extends HttpServlet {
-    private final GradeService gradeService = new GradeService();
+    private final ScoreService gradeService = new ScoreService();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)

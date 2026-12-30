@@ -117,6 +117,14 @@ public class ScoreDao {
         return result;
     }
 
+    /**
+     * 语义化别名：获取某个学生的成绩单（含班级平均分、及格率、排名）。
+     * 与 {@link #findStudentScores(int, int)} 等价，便于按“核心业务方法”阅读代码。
+     */
+    public List<StudentScore> getStudentScores(int studentId, int classId) {
+        return findStudentScores(studentId, classId);
+    }
+
     public List<ClassStat> findClassStats() {
         String sql = "SELECT c.id AS class_id, c.class_name, COUNT(DISTINCT s.id) AS student_count, "
                 + "COUNT(sc.id) AS score_count, ROUND(AVG(sc.score), 1) AS average_score, "

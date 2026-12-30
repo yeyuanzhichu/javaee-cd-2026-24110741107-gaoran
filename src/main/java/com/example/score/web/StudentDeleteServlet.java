@@ -1,6 +1,6 @@
 package com.example.score.web;
 
-import com.example.score.service.GradeService;
+import com.example.score.service.ScoreService;
 import com.example.score.service.ValidationException;
 import com.example.score.util.Flash;
 import com.example.score.util.WebUtil;
@@ -13,7 +13,7 @@ import java.io.IOException;
 
 @WebServlet("/teacher/student/delete")
 public class StudentDeleteServlet extends HttpServlet {
-    private final GradeService gradeService = new GradeService();
+    private final ScoreService gradeService = new ScoreService();
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {

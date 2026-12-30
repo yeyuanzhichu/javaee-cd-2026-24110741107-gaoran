@@ -3,7 +3,7 @@ package com.example.score.web;
 import com.example.score.model.AuthUser;
 import com.example.score.model.ClassInfo;
 import com.example.score.model.StudentView;
-import com.example.score.service.GradeService;
+import com.example.score.service.ScoreService;
 import com.example.score.util.Flash;
 import com.example.score.util.WebUtil;
 import javax.servlet.ServletException;
@@ -17,7 +17,7 @@ import java.io.IOException;
 
 @WebServlet("/student/dashboard")
 public class StudentDashboardServlet extends HttpServlet {
-    private final GradeService gradeService = new GradeService();
+    private final ScoreService gradeService = new ScoreService();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)

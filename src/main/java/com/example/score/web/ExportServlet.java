@@ -1,7 +1,7 @@
 package com.example.score.web;
 
 import com.example.score.model.ScoreRecord;
-import com.example.score.service.GradeService;
+import com.example.score.service.ScoreService;
 import com.example.score.util.WebUtil;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
@@ -17,7 +17,7 @@ import java.util.List;
 
 @WebServlet("/teacher/export")
 public class ExportServlet extends HttpServlet {
-    private final GradeService gradeService = new GradeService();
+    private final ScoreService gradeService = new ScoreService();
     private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
 
     @Override

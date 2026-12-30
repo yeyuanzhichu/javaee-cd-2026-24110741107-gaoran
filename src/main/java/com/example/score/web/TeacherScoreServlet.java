@@ -5,7 +5,7 @@ import com.example.score.model.ClassInfo;
 import com.example.score.model.Course;
 import com.example.score.model.RosterRow;
 import com.example.score.model.RosterStats;
-import com.example.score.service.GradeService;
+import com.example.score.service.ScoreService;
 import com.example.score.service.ScoreSaveResult;
 import com.example.score.service.ValidationException;
 import com.example.score.util.Flash;
@@ -25,12 +25,12 @@ import java.util.Map;
  * 教师成绩录入控制器，对应页面 /teacher/scores。
  *
  * <p>GET：根据“班级 + 课程”查出花名册（含已有成绩），转发到 scores.jsp 渲染输入框。</p>
- * <p>POST：接收表单里所有 score_学生ID 字段，交给 GradeService 批量保存，然后重定向回本页
+ * <p>POST：接收表单里所有 score_学生ID 字段，交给 ScoreService 批量保存，然后重定向回本页
  * （重定向是为了避免刷新页面时重复提交）。</p>
  */
 @WebServlet("/teacher/scores")
 public class TeacherScoreServlet extends HttpServlet {
-    private final GradeService gradeService = new GradeService();
+    private final ScoreService gradeService = new ScoreService();
 
     /**
      * 展示成绩录入页。
